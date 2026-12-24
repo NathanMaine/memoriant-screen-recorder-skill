@@ -25,13 +25,10 @@ plugins=(
     "memoriant-docforce-skill|Documentation Drift|/docforce scan"
     "memoriant-env-bootstrap-skill|Environment Bootstrap|/env-bootstrap"
     "memoriant-perf-test-skill|Load Test Planning|/perf-test generate --profile api-server"
-    "memoriant-eval-sandbox-skill|Agent Evaluation|/eval-sandbox run --scenario basic"
     "memoriant-llm-gateway-skill|LLM Gateway|/llm-gateway audit --last 24h"
-    "memoriant-temporal-planner-skill|Task Planning|/temporal-planner plan 'deploy v2.0'"
     "memoriant-governance-compiler-skill|Policy Compilation|/governance-compiler compile policies/"
     "memoriant-voice-test-skill|Voice Testing|/voice-test run fixtures/basic.yaml"
     "memoriant-ops-bot-skill|Remote Agent Ops|/ops-bot status"
-    "memoriant-mcp-data-skill|Data Queries|/mcp-data query 'show all open tickets'"
 )
 
 total=${#plugins[@]}
