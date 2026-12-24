@@ -7,6 +7,5 @@
   "repository": "https://github.com/NathanMaine/memoriant-screen-recorder-skill",
   "license": "MIT",
   "keywords": ["screen-recording", "demo", "tutorial", "gif", "video", "documentation", "screencast"],
-  "skills": "./skills/",
-  "agents": "./agents/"
+  "skills": "./skills/"
 }

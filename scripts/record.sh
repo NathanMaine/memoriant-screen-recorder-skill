@@ -176,7 +176,7 @@ show_window_table() {
         end tell
     ' 2>/dev/null)
 
-    # Print table header (to stderr so stdout only has the count)
+    # Print table header
     printf "\n" >&2
     printf "  | %-2s | %-15s | %-35s | %-10s |\n" "#" "App" "Window" "Size" >&2
     printf "  |-%s-|-%s-|-%s-|-%s-|\n" "----" "---------------" "-----------------------------------" "----------" >&2
@@ -208,7 +208,7 @@ show_window_table() {
     done <<< "$window_data"
 
     printf "\n" >&2
-    echo $((i - 1))   # return ONLY the count on stdout
+    WIN_TOTAL=$((i - 1))   # set here, not echoed: a subshell would lose the arrays
 }
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -325,8 +325,9 @@ start_recording() {
 
             # Declare arrays before calling show_window_table
             declare -a WIN_APPS WIN_POSITIONS WIN_SIZES
-            local total
-            total=$(show_window_table)
+            local WIN_TOTAL=0
+            show_window_table
+            local total=$WIN_TOTAL
 
             if [[ "$total" -eq 0 ]]; then
                 echo "  No visible windows found. Falling back to fullscreen."
@@ -356,7 +357,8 @@ start_recording() {
     echo ""
     echo "Step 4: Where should I save the output?"
     echo "  Default: ~/Desktop"
-    read -r -p "  Path (or press Enter for default): " save_input
+    local save_input=""
+    read -r -p "  Path (or press Enter for default): " save_input || true
     local save_dir
     if [[ -z "$save_input" ]]; then
         save_dir="$HOME/Desktop"
@@ -418,6 +420,12 @@ start_recording() {
     esac
 
     local pid=$!
+    sleep 1
+    if ! kill -0 "$pid" 2>/dev/null; then
+        echo "Error: the recorder exited right after launch. Nothing is being recorded."
+        echo "  Check permissions and devices with: record.sh setup"
+        exit 1
+    fi
     echo "$pid" > "$PID_FILE"
     echo "$filename" > "$LAST_FILE"
 
@@ -478,7 +486,8 @@ stop_recording() {
     echo "  2) GIF only (.gif)"
     echo "  3) Both video and GIF"
     echo ""
-    read -r -p "  Format? (1/2/3, default: 3): " fmt_choice
+    local fmt_choice=""
+    read -r -p "  Format? (1/2/3, default: 3): " fmt_choice || true
 
     local want_video=false
     local want_gif=false

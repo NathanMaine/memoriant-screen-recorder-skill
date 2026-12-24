@@ -98,14 +98,17 @@ Step 1: Checking dependencies...
 **Screen Recording permission test (macOS):**
 
 ```bash
-screencapture -x /tmp/.memoriant-screen-test.png 2>/dev/null
-if [[ $? -eq 0 && -s /tmp/.memoriant-screen-test.png ]]; then
+TEST_VID="$HOME/.memoriant/recordings/.screen-test.mov"
+mkdir -p "$HOME/.memoriant/recordings"
+rm -f "$TEST_VID"
+SCREEN_DEV=$(ffmpeg -f avfoundation -list_devices true -i "" 2>&1 | grep -i "capture screen" | head -1 | sed 's/.*\[\([0-9]*\)\].*/\1/')
+if ffmpeg -y -f avfoundation -framerate 1 -i "${SCREEN_DEV}:none" -t 0.5 -c:v libx264 -preset ultrafast "$TEST_VID" 2>/dev/null && [[ -s "$TEST_VID" ]]; then
     echo "  ✓ Screen Recording permission granted"
 else
     echo "  ✗ Screen Recording permission NOT granted"
     echo "      Fix: System Settings > Privacy & Security > Screen Recording"
 fi
-rm -f /tmp/.memoriant-screen-test.png
+rm -f "$TEST_VID"
 ```
 
 **Accessibility permission test (macOS):**

@@ -13,17 +13,10 @@ Part of the [Memoriant Plugin Marketplace](https://github.com/NathanMaine/memori
 
 ## Install
 
-In Claude Code, add the Memoriant Marketplace and install:
+Clone into your skills directory; Claude Code loads it on the next session as `memoriant-screen-recorder@skills-dir`:
 
-```
-/plugin marketplace add NathanMaine/memoriant-marketplace
-/plugin install memoriant-screen-recorder@memoriant-marketplace
-```
-
-Then reload:
-
-```
-/reload-plugins
+```bash
+git clone https://github.com/NathanMaine/memoriant-screen-recorder-skill ~/.claude/skills/memoriant-screen-recorder
 ```
 
 That's it. Ask Claude to "record my screen" and it works.
@@ -542,9 +535,7 @@ This plugin works with multiple AI coding assistants.
 
 ### Claude Code (primary)
 
-```bash
-/install NathanMaine/memoriant-screen-recorder-skill
-```
+See [Install](#install). For a single session, run `claude --plugin-dir <path-to-clone>`.
 
 ### OpenAI Codex CLI
 
@@ -566,10 +557,6 @@ All three AI runtimes can read the SKILL.md and execute the bash commands. The i
 ## Marketplace
 
 This plugin is part of the [Memoriant Plugin Marketplace](https://github.com/NathanMaine/memoriant-marketplace) — 14 Claude Code plugins covering patent workflow, code quality, architecture, compliance, and developer experience.
-
-```bash
-/plugin marketplace add NathanMaine/memoriant-marketplace
-```
 
 ---
 
