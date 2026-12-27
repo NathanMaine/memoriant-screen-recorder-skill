@@ -11,6 +11,20 @@ Part of the [Memoriant Plugin Marketplace](https://github.com/NathanMaine/memori
 
 ---
 
+<!-- current-status:start -->
+## Current status
+
+Last update applied: 2026-12-27.
+
+**Changed in this update**
+
+- Updated `.gitignore`.
+
+**Checked**
+
+- On macOS: 8 tests pass.
+<!-- current-status:end -->
+
 ## Install
 
 Clone into your skills directory; Claude Code loads it on the next session as `memoriant-screen-recorder@skills-dir`:
